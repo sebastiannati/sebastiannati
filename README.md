@@ -1,7 +1,5 @@
-<h1 align="center">Sebastian NATI</h1>
-<p align="center"><strong>Ingénieur Data & IA | Applied Mathematics · Machine Learning · AI Engineering</strong></p>
-<p align="center">Polytech Sorbonne · Instituto Superior Técnico, Lisbonne · Microsoft Azure Data Fundamentals</p>
-<p align="center"><a href="https://github.com/Seb65789">Projets académiques — second compte GitHub</a></p>
+<h1 align="left"><strong>Sebastian NATI</strong></h1>
+<p align="left"><sub>Ingénieur Data & IA | Applied Mathematics · Machine Learning · AI Engineering</sub></p>
 
 ## À propos
 
