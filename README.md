@@ -1,6 +1,6 @@
 <h1 align="left"><strong>Sebastian NATI</strong></h1>
-<p align="left"><sub>Ingénieur Data & IA | Applied Mathematics · Machine Learning · AI Engineering</sub></p>
-<p align="left">📧 <a href="mailto:sebastian.nati.02@gmail.com">sebastian.nati.02@gmail.com</a> · 📊 <a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5">Dashboard Power BI</a></p>
+<p align="left"><sub>Ingénieur Data & IA · Collecte, modèle, évaluation, dashboard : de bout en bout</sub></p>
+<p align="left">💼 <a href="https://www.linkedin.com/in/sebastian-nati/">LinkedIn</a> · 📧 <a href="mailto:sebastian.nati.02@gmail.com">sebastian.nati.02@gmail.com</a> · 📊 <a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5">Dashboard Power BI</a></p>
 
 Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) avec une spécialisation Data Science & IA à l'**Instituto Superior Técnico** de Lisbonne. Je conçois des systèmes Data & IA de bout en bout : collecte, qualité des données, modèles, évaluation rigoureuse et restitution.
 
@@ -43,7 +43,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 `Python` `Ollama` `Qwen3` `MongoDB` `ADLS Gen2` `Databricks` `SQL` `Power BI` · [Code](https://github.com/sebastiannati/Job-Market-Intelligence) · [Évaluation LLM](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/llm_evaluation.md) · [Architecture](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/architecture.md)
 
-### 🚗 [Détection de la somnolence au volant](https://github.com/sebastiannati/Projet-Industriel-Capgemini) — Projet industriel Capgemini
+### 🚗 [Détection de la somnolence au volant](https://github.com/sebastiannati/Projet-Industriel-Capgemini) — Projet académique en collaboration avec un partenaire industriel : Capgemini
 
 > **Problème** · Le modèle existant affichait un score surestimé : des extraits d'une même vidéo se retrouvaient à la fois en entraînement et en test (fuite de données).<br>
 > **Solution** · Validation refaite par vidéo (`StratifiedGroupKFold`) ; ~7 000 valeurs brutes par instance remplacées par des descripteurs tsfresh ; seuil d'ouverture des yeux remplacé par un HMM gaussien à 10 états (choisi via le BIC), d'où PERCLOS, clignements et durées de fermeture ; sélection de features et Random Forest optimisé.<br>
@@ -106,7 +106,8 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 - Refonte d'un outil de collecte Python (Selenium → Playwright, POO, tests) validée par des tests statistiques appariés : taux de données manquantes réduit de **18 % à 4 %** et temps d'extraction réduit de **10 %**.
 - Maintenance de 3 dashboards Power BI et contrôles qualité SQL (Azure SQL) : suivi mensuel de **300 000+ références**, **500+ sites** et **30+ clients**.
 
-**LIP6** — Recherche · Interactions entre IA et blockchain (projet LightChain) : synthèse bibliographique et rédaction scientifique.
+**LIP6** — Stage de recherche · *06/2025 – 08/2025*
+- Interactions entre IA et blockchain (projet LightChain) : synthèse bibliographique et rédaction scientifique.
 
 ## Stack
 
@@ -120,7 +121,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 ## Formation & certifications
 
-**Polytech Sorbonne** — Diplôme d'ingénieur, Mathématiques appliquées et informatique numérique  
+**Polytech Sorbonne** — Diplôme d'ingénieur, Mathématiques appliquées et informatique numérique · *2026*  
 **Instituto Superior Técnico, Lisbonne** — Erasmus, Data Science & IA  
 **Microsoft Certified: Azure Data Fundamentals** · **TOEIC 905/990**
 
