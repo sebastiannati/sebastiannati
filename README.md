@@ -1,134 +1,127 @@
 <h1 align="left"><strong>Sebastian NATI</strong></h1>
 <p align="left"><sub>Ingénieur Data & IA | Applied Mathematics · Machine Learning · AI Engineering</sub></p>
+<p align="left">📧 <a href="mailto:sebastian.nati.02@gmail.com">sebastian.nati.02@gmail.com</a> · 📊 <a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5">Dashboard Power BI</a></p>
 
-## À propos
+Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) avec une spécialisation Data Science & IA à l'**Instituto Superior Técnico** de Lisbonne. Je conçois des systèmes Data & IA de bout en bout : collecte, qualité des données, modèles, évaluation rigoureuse et restitution.
 
-Ingénieur diplômé de Polytech Sorbonne en mathématiques appliquées et informatique numérique, spécialisé en Data Science et intelligence artificielle lors d'un échange à l'Instituto Superior Técnico de Lisbonne.
+🔭 Actuellement : RAG, systèmes agentiques, tool calling, évaluation de LLM, MLOps/LLMOps.
 
-Je m'intéresse à la conception de systèmes Data & IA de bout en bout : comprendre le problème, préparer les données, construire et évaluer les modèles, puis intégrer les solutions dans des pipelines exploitables. Mon expérience en Data Engineering et mes projets de Machine Learning m'ont sensibilisé à la qualité des données, à la rigueur expérimentale et à la maintenabilité du code.
+## Projets phares
 
-J'approfondis actuellement l'AI Engineering, le RAG, les systèmes agentiques et les pratiques LLMOps/MLOps.
+### 📊 [Job Market Intelligence](https://github.com/sebastiannati/Job-Market-Intelligence) — Analyser le marché de l'emploi Data & IA avec un LLM local
 
-## Projets sélectionnés
+> **Problème** · 2 472 offres d'emploi en texte libre, impossibles à analyser telles quelles : intitulés hétérogènes, séniorité implicite, technologies noyées dans les descriptions.<br>
+> **Solution** · Pipeline de bout en bout : collecte sur 5 plateformes → extraction structurée par **Qwen3 14B** (Ollama) avec prompts versionnés et évalués → normalisation Regex/NER/LLM → architecture médaillon (ADLS Gen2, Databricks) → modèle en étoile → **Power BI**.<br>
+> **Résultats** · Macro-F1 **89,9 %** (métier) et **86,5 %** (séniorité). Sur 1 970 offres, Python est demandé dans **50 %** d'entre elles, mais seulement **0,76 %** sont des postes junior sans expérience requise.
 
-### 01 · Job Market Intelligence — Data Engineering & LLM Engineering
+<p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="850" alt="Dashboard Power BI — vue d'ensemble du marché Data & IA"></a></p>
 
-*Projet personnel, 2026 · Python, Ollama, Qwen3 14B, MongoDB, ADLS Gen2, Databricks, SQL, Power BI*
+<details>
+<summary><b>Détails : évaluation du LLM et constats sur le marché</b></summary>
 
-Pipeline d'analyse du marché de l'emploi Data & IA en Île-de-France (collecte initiale : avril 2026). Transformation de données textuelles en données structurées et exploitables à l'aide d'un LLM local, puis modélisation dimensionnelle dans une architecture médaillon.
+<br>
 
-| Indicateur | Résultat |
+| Évaluation LLM (39 offres de test) | Résultat |
 |---|---:|
-| Offres collectées | 2 472 |
-| Offres après nettoyage et déduplication | 1 970 |
 | Classification du métier — macro-F1 | 89,9 % |
 | Classification de la séniorité — macro-F1 | 86,5 % |
+| Extraction des technologies — F1 micro | 76,1 % |
 | Normalisation des entreprises — accuracy | 100 % (35 noms) |
 
-Évaluation LLM sur 39 offres de test pour les tâches de classification et d'extraction. Les résultats restent exploratoires : échantillon limité et sélection de prompts à distinguer d'une évaluation finale indépendante.
+<sub>Résultats exploratoires : échantillon limité, prompts sélectionnés sur ce même jeu de test.</sub>
 
-<p align="center"><a href="https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/images/pipeline_illustration.png"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/docs/images/pipeline_illustration.png" width="850" alt="Architecture du pipeline Job Market Intelligence"></a></p>
+| Marché (1 970 offres, 976 entreprises, Île-de-France, avril 2026) | Résultat |
+|---|---:|
+| Métier le plus représenté | Consultant Data / IA (22,7 %) |
+| Technologies les plus demandées | Python 50,4 % · SQL 37,4 % · Power BI 20,1 % |
+| Senior / Intermédiaire / Stage-Alternance / Junior | 38,6 % / 37,9 % / 16,2 % / 7,3 % |
 
-<p align="center"><a href="https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/src/transformation/evaluation_llm/assets/job_results.png"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="400" alt="Évaluation des versions de prompts pour la classification du métier"></a> <a href="https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/src/transformation/evaluation_llm/assets/seniortity_results.png"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="400" alt="Évaluation de la classification de la séniorité"></a></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/docs/images/pipeline_illustration.png" width="800" alt="Architecture du pipeline"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="400" alt="Évaluation des prompts — métier"> <img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="400" alt="Évaluation des prompts — séniorité"></p>
 
-**Points techniques :** sorties structurées, versionnement et comparaison des prompts, analyse des erreurs, normalisation Regex/NER/LLM, stockage Parquet, modèle en étoile. L'automatisation complète reste un objectif ; le README du projet décrit l'intégration Azure SQL et Power BI comme en cours.
+</details>
 
-[Projet](https://github.com/sebastiannati/Job-Market-Intelligence) · [LLMExtractor](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/src/transformation/llm.py) · [Évaluation](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/llm_evaluation.md) · [Architecture](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/architecture.md)
+`Python` `Ollama` `Qwen3` `MongoDB` `ADLS Gen2` `Databricks` `SQL` `Power BI` · [Code](https://github.com/sebastiannati/Job-Market-Intelligence) · [Évaluation LLM](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/llm_evaluation.md) · [Architecture](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/architecture.md)
 
----
+### 🚗 [Détection de la somnolence au volant](https://github.com/sebastiannati/Projet-Industriel-Capgemini) — Projet industriel Capgemini
 
-### 02 · Détection de la somnolence au volant — Capgemini
+> **Problème** · Le modèle existant affichait un score surestimé : des extraits d'une même vidéo se retrouvaient à la fois en entraînement et en test (fuite de données).<br>
+> **Solution** · Validation refaite par vidéo (`StratifiedGroupKFold`) ; ~7 000 valeurs brutes par instance remplacées par des descripteurs tsfresh ; seuil d'ouverture des yeux remplacé par un HMM gaussien à 10 états (choisi via le BIC), d'où PERCLOS, clignements et durées de fermeture ; sélection de features et Random Forest optimisé.<br>
+> **Résultats** · F1 de **0,556** (biaisé) contre **0,439 ± 0,036** (protocole correct) : un score plus bas mais **fiable**, qui révèle ce que l'ancien protocole cachait. L'analyse des erreurs (matrice de confusion, LDA) montre que le plafond vient surtout du chevauchement des classes dans les données, en particulier la classe intermédiaire.
 
-*Projet industriel, Polytech Sorbonne · OpenCV, MediaPipe, scikit-learn, tsfresh, HMM, LDA*
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/signs_by_class_EAR_mean.png" width="650" alt="Ouverture moyenne des yeux (EAR) selon le niveau de somnolence"></p>
 
-Reprise d'un pipeline de classification de la somnolence à partir de signaux faciaux. Identification d'une fuite de données entre instances d'une même vidéo, correction du protocole de validation et amélioration de la représentation temporelle des signaux.
+<details>
+<summary><b>Détails : validation et visualisations</b></summary>
+
+<br>
 
 | Validation croisée | F1 weighted |
 |---|---:|
 | StratifiedKFold (split par instance, biaisé) | 0,556 ± 0,059 |
 | StratifiedGroupKFold (split par vidéo) | 0,439 ± 0,036 |
 
-Cette comparaison illustre l'importance d'une évaluation rigoureuse, plutôt que la recherche d'un score artificiellement élevé. Le regroupement par vidéo ne garantit pas à lui seul une séparation par sujet.
+<sub>Le regroupement par vidéo ne garantit pas à lui seul une séparation par sujet.</sub>
 
-<p align="center"><a href="https://github.com/sebastiannati/Projet-Industriel-Capgemini/blob/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="760" alt="États de fermeture des yeux identifiés par HMM"></a></p>
-<p align="center"><a href="https://github.com/sebastiannati/Projet-Industriel-Capgemini/blob/HEAD/graphics/lda_projection.png"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="400" alt="Analyse de séparabilité des classes par LDA"></a> <a href="https://github.com/sebastiannati/Projet-Industriel-Capgemini/blob/HEAD/graphics/confusion_matrix_normalized_best_model.png"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="350" alt="Matrice de confusion du modèle amélioré"></a></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="760" alt="États de fermeture des yeux identifiés par HMM"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="400" alt="Projection LDA"> <img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="350" alt="Matrice de confusion"></p>
 
-**Points techniques :** feature engineering avec tsfresh, HMM gaussien à dix états, indicateurs PERCLOS et clignements, sélection statistique, Random Forest, optimisation d'hyperparamètres et analyse des erreurs. Démonstrateur à corriger selon le README du dépôt.
+</details>
 
-[Projet](https://github.com/sebastiannati/Projet-Industriel-Capgemini) · [Notebook d'amélioration](https://github.com/sebastiannati/Projet-Industriel-Capgemini/blob/HEAD/train_RF_enhanced.ipynb) · [Graphiques](https://github.com/sebastiannati/Projet-Industriel-Capgemini/tree/HEAD/graphics)
+`OpenCV` `MediaPipe` `scikit-learn` `tsfresh` `HMM` · [Code](https://github.com/sebastiannati/Projet-Industriel-Capgemini) · [Notebook](https://github.com/sebastiannati/Projet-Industriel-Capgemini/blob/HEAD/train_RF_enhanced.ipynb)
 
----
+### 🫀 [ECG Denoising](https://github.com/sebastiannati/ECG_Denoising) — Débruitage de signaux cardiaques par Deep Learning
 
-### 03 · ECG Denoising — Deep Learning & traitement du signal
+> **Problème** · Les ECG à 12 dérivations sont perturbés par le secteur, la dérive de la ligne de base et les artefacts musculaires ou de mouvement.<br>
+> **Solution** · Simulation de 5 types de bruit (secteur, dérive de ligne de base, EMG, artefacts d'électrode, bruit gaussien), puis autoencodeur convolutif 1D paramétrable (PyTorch) et recherche d'hyperparamètres.<br>
+> **Résultats** · Grid search sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). Meilleure configuration : 2 couches, ReLU, Adam, **MSE de test 8,9 × 10⁻⁴**. [Exemple de signal débruité (PDF)](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf). Projet expérimental, non clinique.
 
-*Projet, 2025 · PyTorch, NumPy, réseaux convolutifs 1D*
+`PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Modèle](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
 
-Conception d'un autoencodeur convolutif pour débruiter des signaux ECG à 12 dérivations. Simulation de plusieurs perturbations (interférences secteur, dérive de ligne de base, artefacts musculaires et de mouvement), entraînement et comparaison de configurations de modèles à l'aide de courbes de loss et de SNR.
+### 🪐 [Segmentation de cratères sur Mars](https://github.com/Seb65789/Lisboa-Machine-Learning-Project) — Computer Vision, Instituto Superior Técnico
 
-**Points techniques :** architecture encodeur/décodeur paramétrable, Conv1d, pooling, upsampling, recherche d'hyperparamètres et analyse expérimentale. Projet d'expérimentation, non destiné à un usage clinique.
+> **Problème** · Repérer automatiquement les cratères d'impact sur des images satellite de Mars (48×48 px), pixel par pixel, alors que les pixels de cratère sont très minoritaires.<br>
+> **Solution** · U-Net (Keras) entraîné sur les images complètes, comparé à un CNN sur des patchs 7×7 autour de chaque pixel et à une combinaison des deux ; early stopping et réduction du learning rate.<br>
+> **Résultats** · C'est le U-Net seul qui obtient le meilleur score mesuré : **balanced accuracy 0,80** et F1 0,70 sur 110 images de validation, contre 0,71 de balanced accuracy pour la combinaison U-Net + CNN par patchs. Sur le jeu de test, il délimite aussi des cratères qui se chevauchent.
 
-[Projet](https://github.com/sebastiannati/ECG_Denoising) · [Modèle PyTorch](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py) · [Simulation du bruit](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/noise.py) · [Signal débruité (PDF)](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf) · [Résultats des expérimentations](https://github.com/sebastiannati/ECG_Denoising/tree/HEAD/src/results/100)
+<p align="center"><img src="assets/mars_craters_unet.png" width="650" alt="Segmentation de cratères martiens par U-Net : image, masque de référence, prédiction et contours sur le jeu de test"></p>
 
----
+`TensorFlow/Keras` `U-Net` `CNN` · Projet de groupe · [Notebook](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part_2/Classification_Problem_2/Classification_PB_2.ipynb)
 
-### 04 · Applied Machine Learning — Instituto Superior Técnico
+<details>
+<summary><b>Autres projets (académiques)</b></summary>
 
-*Projets académiques en groupe · Séries temporelles, classification et segmentation*
+<br>
 
-- Identification de systèmes à l'aide de modèles ARX et de régression.
-- Classification d'images : déséquilibre de classes, rééchantillonnage, Random Forest et réseaux neuronaux.
-- Segmentation d'images par U-Net et comparaison d'approches par patchs.
+- **[Classification d'images de Mars](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part_2/Classification_Problem_1/Clasification_problem1.ipynb)** (IST Lisbonne) : avec ou sans cratère, classes déséquilibrées (sous/sur-échantillonnage), MLP, Random Forest et CNN, pseudo-labellisation d'un jeu non annoté.
+- **[Identification de systèmes](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part%201/ARX_model.ipynb)** (IST Lisbonne) : modèles ARX et régression linéaire.
+- **[Deep Learning from scratch](https://github.com/Seb65789/Lisboa_Deep_Learning)** (IST Lisbonne) : perceptron, régression logistique et MLP implémentés à la main, puis PyTorch.
+- **[OlympiFit Challenge](https://github.com/Seb65789/Olympifit-Challenge)** : jeu vidéo en C++/SFML, programmation orientée objet.
 
-<p align="center"><a href="https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part%201/predicted_vs_true_matrix.png"><img src="https://raw.githubusercontent.com/Seb65789/Lisboa-Machine-Learning-Project/HEAD/Part%201/predicted_vs_true_matrix.png" width="600" alt="Comparaison des valeurs prédites et réelles"></a></p>
+</details>
 
-[Projet](https://github.com/Seb65789/Lisboa-Machine-Learning-Project) · [Notebook ARX](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part%201/ARX_model.ipynb) · [Notebook segmentation](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part_2/Classification_Problem_2/Classification_PB_2.ipynb)
+## Expérience
 
-### 05 · Deep Learning from scratch — Instituto Superior Técnico
+**Data&Data** — Data Analyst / Data Engineer · *09/2025 – 03/2026*
+- Refonte d'un outil de collecte Python (Selenium → Playwright, POO, tests) validée par des tests statistiques appariés : taux de données manquantes réduit de **18 % à 4 %** et temps d'extraction réduit de **10 %**.
+- Maintenance de 3 dashboards Power BI et contrôles qualité SQL (Azure SQL) : suivi mensuel de **300 000+ références**, **500+ sites** et **30+ clients**.
 
-Implémentation de perceptrons, de régressions logistiques et de MLP à partir de leurs fondements mathématiques, puis expérimentations avec PyTorch : optimisation, régularisation et courbes d'apprentissage.
+**LIP6** — Recherche · Interactions entre IA et blockchain (projet LightChain) : synthèse bibliographique et rédaction scientifique.
 
-[Projet](https://github.com/Seb65789/Lisboa_Deep_Learning) · [MLP from scratch](https://github.com/Seb65789/Lisboa_Deep_Learning/blob/HEAD/Homework/Homework_1/src/mlp_scratch.py) · [Résultats](https://github.com/Seb65789/Lisboa_Deep_Learning/tree/HEAD/Homework/Homework_1/results)
+## Stack
 
-### 06 · OlympiFit Challenge — Software Engineering
-
-Projet de développement d'un jeu vidéo en C++/SFML illustrant la programmation orientée objet et la structuration d'une application interactive.
-
-[Projet](https://github.com/Seb65789/Olympifit-Challenge)
-
-## Expérience professionnelle
-
-**Data&Data — Data Analyst / Data Engineer | 09/2025 – 03/2026**
-
-- Maintenance et amélioration de trois tableaux de bord Power BI ; contrôles qualité SQL sur Azure SQL ; suivi mensuel de plus de 300 000 références issues de plus de 500 sites pour plus de 30 clients.
-- Refonte d'un outil de collecte Python : migration Selenium vers Playwright, programmation orientée objet, tests, documentation et versionnement Git.
-- Logs, benchmarks automatisés et comparaison des deux scrapers sur un même échantillon par tests statistiques appariés. Taux de données manquantes réduit de 18 % à 4 %, temps d'extraction réduit de 10 %.
-
-**LIP6 — Recherche** : étude des interactions entre intelligence artificielle et blockchain dans le cadre du projet LightChain ; synthèse bibliographique et rédaction scientifique.
-
-## Compétences techniques
-
-| Domaine | Technologies et méthodes |
+| | |
 |---|---|
-| Mathématiques appliquées | Probabilités, statistiques, optimisation, analyse numérique, traitement du signal |
-| Data Science | NumPy, Pandas, scikit-learn, Random Forest, SVM, HMM, LDA, PCA |
-| Deep Learning | PyTorch, CNN, autoencodeurs, MLP, Computer Vision |
-| IA générative | Ollama, Qwen3, extraction structurée, évaluation et versionnement des prompts |
-| Data Engineering | Python, SQL, Playwright, MongoDB, ADLS Gen2, Databricks, Azure SQL, Parquet |
-| Software Engineering | Python, C/C++, Git, Linux, POO, tests, documentation |
-| Business Intelligence | Power BI, modélisation dimensionnelle |
+| **ML / DL** | Python, NumPy, Pandas, scikit-learn, PyTorch · CNN, autoencodeurs, HMM, Random Forest |
+| **IA générative** | Ollama, Qwen3, extraction structurée, évaluation et versionnement de prompts |
+| **Data Engineering** | SQL, Playwright, MongoDB, Databricks, ADLS Gen2, Azure SQL, Parquet |
+| **BI & outils** | Power BI, modélisation dimensionnelle, Git, Linux, C/C++ |
+| **Fondamentaux** | Probabilités, statistiques, optimisation, traitement du signal |
 
-## Formation
+## Formation & certifications
 
-**Polytech Sorbonne** — Diplôme d'ingénieur, Mathématiques appliquées et informatique numérique (MAIN).
-
-**Instituto Superior Técnico, Lisbonne** — Échange Erasmus, spécialisation Data Science et IA : Machine Learning, Deep Learning, mathématiques financières.
-
+**Polytech Sorbonne** — Diplôme d'ingénieur, Mathématiques appliquées et informatique numérique  
+**Instituto Superior Técnico, Lisbonne** — Erasmus, Data Science & IA  
 **Microsoft Certified: Azure Data Fundamentals** · **TOEIC 905/990**
 
-## En cours d'approfondissement
-
-RAG · APIs de modèles de langage · Systèmes agentiques · Tool calling · Évaluation et observabilité · MLOps/LLMOps
-
----
-
-*Les projets académiques historiques sont également disponibles sur mon [second compte GitHub](https://github.com/Seb65789).* 
+<sub>Projets académiques historiques : [second compte GitHub](https://github.com/Seb65789).</sub>
