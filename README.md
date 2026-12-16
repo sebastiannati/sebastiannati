@@ -1,3 +1,4 @@
+<p align="right"><b>🇫🇷 Français</b> · <a href="https://github.com/sebastiannati/sebastiannati/blob/main/README.en.md">🇬🇧 English version</a></p>
 <h1 align="left"><strong>Sebastian NATI</strong></h1>
 <p align="left"><sub>Ingénieur Data & IA · Collecte, modèle, évaluation, dashboard : de bout en bout</sub></p>
 <p align="left">💼 <a href="https://www.linkedin.com/in/sebastian-nati/">LinkedIn</a> · 📧 <a href="mailto:sebastian.nati.02@gmail.com">sebastian.nati.02@gmail.com</a> · 📊 <a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5">Dashboard Power BI</a></p>
@@ -11,8 +12,8 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 ### 📊 [Job Market Intelligence](https://github.com/sebastiannati/Job-Market-Intelligence) — Analyser le marché de l'emploi Data & IA avec un LLM local
 
 > **Problème** · 2 472 offres d'emploi en texte libre, impossibles à analyser telles quelles : intitulés hétérogènes, séniorité implicite, technologies noyées dans les descriptions.<br>
-> **Solution** · Pipeline de bout en bout : collecte sur 5 plateformes → extraction structurée par **Qwen3 14B** (Ollama) avec prompts versionnés et évalués → normalisation Regex/NER/LLM → architecture médaillon (ADLS Gen2, Databricks) → modèle en étoile → **Power BI**.<br>
-> **Résultats** · Macro-F1 **89,9 %** (métier) et **86,5 %** (séniorité). Sur 1 970 offres, Python est demandé dans **50 %** d'entre elles, mais seulement **0,76 %** sont des postes junior sans expérience requise.
+> **Solution** · Pipeline de bout en bout : collecte sur 5 plateformes → extraction structurée par **Qwen3 14B** (Ollama) avec prompts versionnés et évalués → normalisation Regex/NER/LLM → architecture médaillon (ADLS Gen2, Databricks) → modèle en étoile → **Power BI**. Une API **FastAPI** analyse aussi une offre à la demande avec les mêmes prompts.<br>
+> **Résultats** · Macro-F1 de **89,9 %** sur la classification du métier (39 offres de test). Sur 1 970 offres, Python est demandé dans **50 %** d'entre elles, et seulement **7,3 %** s'adressent à des profils junior.
 
 <p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="850" alt="Dashboard Power BI — vue d'ensemble du marché Data & IA"></a></p>
 
@@ -24,11 +25,11 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 | Évaluation LLM (39 offres de test) | Résultat |
 |---|---:|
 | Classification du métier — macro-F1 | 89,9 % |
-| Classification de la séniorité — macro-F1 | 86,5 % |
-| Extraction des technologies — F1 micro | 76,1 % |
+| Classification de la séniorité — macro-F1 | 86,5 % (70,4 % en validation) |
+| Extraction des technologies — F1 micro | 81,6 % |
 | Normalisation des entreprises — accuracy | 100 % (35 noms) |
 
-<sub>Résultats exploratoires : échantillon limité, prompts sélectionnés sur ce même jeu de test.</sub>
+<sub>Résultats exploratoires : échantillon limité, prompts sélectionnés sur ce même jeu de test. Le score de séniorité est probablement optimiste, vu l'écart avec la validation.</sub>
 
 | Marché (1 970 offres, 976 entreprises, Île-de-France, avril 2026) | Résultat |
 |---|---:|
@@ -41,10 +42,11 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 </details>
 
-`Python` `Ollama` `Qwen3` `MongoDB` `ADLS Gen2` `Databricks` `SQL` `Power BI` · [Code](https://github.com/sebastiannati/Job-Market-Intelligence) · [Évaluation LLM](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/llm_evaluation.md) · [Architecture](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/architecture.md)
+`Python` `Ollama` `Qwen3` `spaCy` `FastAPI` `MongoDB` `ADLS Gen2` `Databricks` `SQL` `Power BI` · [Code](https://github.com/sebastiannati/Job-Market-Intelligence) · [Évaluation LLM](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/llm_evaluation.md) · [Architecture](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/architecture.md) · [API](https://github.com/sebastiannati/Job-Market-Intelligence/blob/main/docs/api.md)
 
 ### 🚗 [Détection de la somnolence au volant](https://github.com/sebastiannati/Projet-Industriel-Capgemini) — Projet académique en collaboration avec un partenaire industriel : Capgemini
 
+> **Contexte** · Projet de groupe (2023-2024), que j'ai repris seul en 2026 pour corriger la méthode d'évaluation et améliorer le modèle.<br>
 > **Problème** · Le modèle existant affichait un score surestimé : des extraits d'une même vidéo se retrouvaient à la fois en entraînement et en test (fuite de données).<br>
 > **Solution** · Validation refaite par vidéo (`StratifiedGroupKFold`) ; ~7 000 valeurs brutes par instance remplacées par des descripteurs tsfresh ; seuil d'ouverture des yeux remplacé par un HMM gaussien à 10 états (choisi via le BIC), d'où PERCLOS, clignements et durées de fermeture ; sélection de features et Random Forest optimisé.<br>
 > **Résultats** · F1 de **0,556** (biaisé) contre **0,439 ± 0,036** (protocole correct) : un score plus bas mais **fiable**, qui révèle ce que l'ancien protocole cachait. L'analyse des erreurs (matrice de confusion, LDA) montre que le plafond vient surtout du chevauchement des classes dans les données, en particulier la classe intermédiaire.
@@ -74,10 +76,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 > **Problème** · Les ECG à 12 dérivations sont perturbés par le secteur, la dérive de la ligne de base et les artefacts musculaires ou de mouvement.<br>
 > **Solution** · Simulation de 5 types de bruit (secteur, dérive de ligne de base, EMG, artefacts d'électrode, bruit gaussien), puis autoencodeur convolutif 1D paramétrable (PyTorch) et recherche d'hyperparamètres.<br>
-> **Résultats** · Grid search sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). Meilleure configuration : 2 couches, ReLU, Adam, **MSE de test 8,9 × 10⁻⁴**. La forme du signal est conservée, mais le modèle tend à sous-estimer l'amplitude des pics. Projet expérimental, non clinique.
-
-<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="750" alt="ECG de test, canaux 1 à 3 : signal propre de référence et signal débruité par l'autoencodeur"></p>
-<p align="center"><sub>Canaux 1 à 3 sur 12 · <b>Signal 1</b> (bleu, pointillés) : ECG propre de référence · <b>Signal 2</b> (orange) : sortie débruitée de l'autoencodeur · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 canaux (PDF)</a></sub></p>
+> **État** · Grid search réalisé sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). J'ai depuis identifié un bug dans la génération des données bruitées : le signal d'origine y était ajouté deux fois, ce qui fausse l'amplitude en sortie. Correction et réentraînement à venir, avant publication de nouveaux résultats. Projet expérimental, non clinique.
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Modèle](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
 
@@ -116,10 +115,10 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 | | |
 |---|---|
-| **ML / DL** | Python, NumPy, Pandas, scikit-learn, PyTorch · CNN, autoencodeurs, HMM, Random Forest |
-| **IA générative** | Ollama, Qwen3, extraction structurée, évaluation et versionnement de prompts |
-| **Data Engineering** | SQL, Playwright, MongoDB, Databricks, ADLS Gen2, Azure SQL, Parquet |
-| **BI & outils** | Power BI, modélisation dimensionnelle, Git, Linux, C/C++ |
+| **ML / DL** | Python, NumPy, Pandas, scikit-learn, PyTorch, TensorFlow/Keras, OpenCV, MediaPipe · CNN, U-Net, autoencodeurs, HMM, Random Forest |
+| **IA générative** | Ollama, Qwen3, spaCy (NER), extraction structurée, évaluation et versionnement de prompts |
+| **Data Engineering** | SQL, Playwright, FastAPI, MongoDB, Databricks, ADLS Gen2, Azure SQL, Parquet |
+| **BI & outils** | Power BI, modélisation dimensionnelle, Git, Linux, Claude Code, C/C++ |
 | **Fondamentaux** | Probabilités, statistiques, optimisation, traitement du signal |
 
 ## Formation & certifications
