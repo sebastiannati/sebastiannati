@@ -77,10 +77,10 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 > **Problème** · Les ECG à 12 dérivations sont perturbés par le secteur, la dérive de la ligne de base et les artefacts musculaires ou de mouvement.<br>
 > **Solution** · Simulation de 5 types de bruit (secteur, dérive de ligne de base, EMG, artefacts d'électrode, bruit gaussien), puis autoencodeur convolutif 1D paramétrable (PyTorch) et recherche d'hyperparamètres.<br>
-> **État** · Grid search réalisé sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). J'ai depuis identifié un bug dans la génération des données bruitées : le signal d'origine y était ajouté deux fois, ce qui fausse l'amplitude en sortie. Le modèle n'a pas été réentraîné, je ne présente donc pas de score. Projet expérimental, non clinique.
+> **Résultats** · Après correction d'un bug dans la génération des données bruitées, random search sur **57 configurations** et réentraînement du meilleur modèle : SNR moyen de **15,83 dB → 17,54 dB** sur le jeu de test. La dérive de la ligne de base reste le bruit le moins bien supprimé. Projet expérimental, non clinique.
 
-<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="800" alt="ECG de test, canaux 1 à 3 : signal propre de référence et sortie de l'autoencodeur, d'amplitude environ deux fois trop faible"></p>
-<p align="center"><sub>Canaux 1 à 3 sur 12 · <b>Signal 1</b> (bleu, pointillés) : ECG propre de référence · <b>Signal 2</b> (orange) : sortie de l'autoencodeur. La forme est conservée, mais l'amplitude est environ divisée par deux à cause du bug · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 canaux (PDF)</a></sub></p>
+<p align="center"><img src="assets/ecg_denoising_comparaison.png" width="800" alt="ECG de test, dérivations I à III : signal débruité comparé au signal original (à gauche) et au signal bruité (à droite)"></p>
+<p align="center"><sub>Dérivations I à III sur 12, 5 types de bruit mélangés à 5 dB (12,6 dB après débruitage) · À gauche : <b>original</b> (bleu) et <b>débruité</b> (orange) · À droite : <b>bruité</b> (gris) et <b>débruité</b> (orange) · 12 dérivations, avec le bruit du jeu de test (PDF) : <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/original_vs_denoised_test.pdf">original / débruité</a>, <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/noisy_vs_denoised_test.pdf">bruité / débruité</a></sub></p>
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Modèle](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
 
