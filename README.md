@@ -5,7 +5,8 @@
 
 Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) avec une spécialisation Data Science & IA à l'**Instituto Superior Técnico** de Lisbonne. Je conçois des systèmes Data & IA de bout en bout : collecte, qualité des données, modèles, évaluation rigoureuse et restitution.
 
-🔭 Actuellement : RAG, systèmes agentiques, tool calling, évaluation de LLM, MLOps/LLMOps.
+🔭 **En construction** : [Career-RAG](https://github.com/sebastiannati/Career-RAG), un assistant RAG qui répondra aux questions des recruteurs sur mon parcours.<br>
+🌱 **En exploration** : systèmes agentiques, tool calling, évaluation de LLM, MLOps/LLMOps.
 
 ## Projets phares
 

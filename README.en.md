@@ -5,7 +5,8 @@
 
 Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer science), with a specialisation in Data Science & AI at **Instituto Superior Técnico** in Lisbon. I design end-to-end Data & AI systems: collection, data quality, models, rigorous evaluation and reporting.
 
-🔭 Currently: RAG, agentic systems, tool calling, LLM evaluation, MLOps/LLMOps.
+🔭 **Building**: [Career-RAG](https://github.com/sebastiannati/Career-RAG), a RAG assistant that will answer recruiters' questions about my background.<br>
+🌱 **Exploring**: agentic systems, tool calling, LLM evaluation, MLOps/LLMOps.
 
 ## Featured projects
 
