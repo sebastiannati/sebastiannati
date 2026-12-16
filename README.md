@@ -76,7 +76,10 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 > **Problème** · Les ECG à 12 dérivations sont perturbés par le secteur, la dérive de la ligne de base et les artefacts musculaires ou de mouvement.<br>
 > **Solution** · Simulation de 5 types de bruit (secteur, dérive de ligne de base, EMG, artefacts d'électrode, bruit gaussien), puis autoencodeur convolutif 1D paramétrable (PyTorch) et recherche d'hyperparamètres.<br>
-> **État** · Grid search réalisé sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). J'ai depuis identifié un bug dans la génération des données bruitées : le signal d'origine y était ajouté deux fois, ce qui fausse l'amplitude en sortie. Correction et réentraînement à venir, avant publication de nouveaux résultats. Projet expérimental, non clinique.
+> **État** · Grid search réalisé sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). J'ai depuis identifié un bug dans la génération des données bruitées : le signal d'origine y était ajouté deux fois, ce qui fausse l'amplitude en sortie. Le modèle n'a pas été réentraîné, je ne présente donc pas de score. Projet expérimental, non clinique.
+
+<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="750" alt="ECG de test, canaux 1 à 3 : signal propre de référence et sortie de l'autoencodeur, d'amplitude environ deux fois trop faible"></p>
+<p align="center"><sub>Canaux 1 à 3 sur 12 · <b>Signal 1</b> (bleu, pointillés) : ECG propre de référence · <b>Signal 2</b> (orange) : sortie de l'autoencodeur. La forme est conservée, mais l'amplitude est environ divisée par deux à cause du bug · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 canaux (PDF)</a></sub></p>
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Modèle](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
 

@@ -76,7 +76,10 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 
 > **Problem** · 12-lead ECGs are disturbed by power-line interference, baseline wander, and muscle or motion artifacts.<br>
 > **Solution** · Simulation of 5 noise types (power line, baseline wander, EMG, electrode artifacts, Gaussian noise), followed by a configurable 1D convolutional autoencoder (PyTorch) and hyperparameter search.<br>
-> **Status** · Grid search run over **270 configurations** (depth, activation, batch size, learning rate, epochs). I have since identified a bug in the noisy data generation: the original signal was added twice, which distorts the output amplitude. Fix and retraining to come before I publish new results. Experimental project, not for clinical use.
+> **Status** · Grid search run over **270 configurations** (depth, activation, batch size, learning rate, epochs). I have since identified a bug in the noisy data generation: the original signal was added twice, which distorts the output amplitude. The model has not been retrained, so I do not report a score. Experimental project, not for clinical use.
+
+<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="750" alt="Test ECG, channels 1 to 3: clean reference signal and autoencoder output, with roughly half the expected amplitude"></p>
+<p align="center"><sub>Channels 1 to 3 of 12 · <b>Signal 1</b> (blue, dashed): clean reference ECG · <b>Signal 2</b> (orange): autoencoder output. The shape is preserved, but the amplitude is roughly halved because of the bug · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 channels (PDF)</a></sub></p>
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Model](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
 
