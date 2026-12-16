@@ -16,7 +16,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 > **Solution** · Pipeline de bout en bout : collecte sur 5 plateformes → extraction structurée par **Qwen3 14B** (Ollama) avec prompts versionnés et évalués → normalisation Regex/NER/LLM → architecture médaillon (ADLS Gen2, Databricks) → modèle en étoile → **Power BI**. Une API **FastAPI** analyse aussi une offre à la demande avec les mêmes prompts.<br>
 > **Résultats** · Macro-F1 de **89,9 %** sur la classification du métier (39 offres de test). Sur 1 970 offres, Python est demandé dans **50 %** d'entre elles, et seulement **7,3 %** s'adressent à des profils junior.
 
-<p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="850" alt="Dashboard Power BI — vue d'ensemble du marché Data & IA"></a></p>
+<p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="800" alt="Dashboard Power BI — vue d'ensemble du marché Data & IA"></a></p>
 
 <details>
 <summary><b>Détails : évaluation du LLM et constats sur le marché</b></summary>
@@ -39,7 +39,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 | Senior / Intermédiaire / Stage-Alternance / Junior | 38,6 % / 37,9 % / 16,2 % / 7,3 % |
 
 <p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/docs/images/pipeline_illustration.png" width="800" alt="Architecture du pipeline"></p>
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="400" alt="Évaluation des prompts — métier"> <img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="400" alt="Évaluation des prompts — séniorité"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="398" alt="Évaluation des prompts — métier"> <img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="398" alt="Évaluation des prompts — séniorité"></p>
 
 </details>
 
@@ -52,7 +52,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 > **Solution** · Validation refaite par vidéo (`StratifiedGroupKFold`) ; ~7 000 valeurs brutes par instance remplacées par des descripteurs tsfresh ; seuil d'ouverture des yeux remplacé par un HMM gaussien à 10 états (choisi via le BIC), d'où PERCLOS, clignements et durées de fermeture ; sélection de features et Random Forest optimisé.<br>
 > **Résultats** · F1 de **0,556** (biaisé) contre **0,439 ± 0,036** (protocole correct) : un score plus bas mais **fiable**, qui révèle ce que l'ancien protocole cachait. L'analyse des erreurs (matrice de confusion, LDA) montre que le plafond vient surtout du chevauchement des classes dans les données, en particulier la classe intermédiaire.
 
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/signs_by_class_EAR_mean.png" width="650" alt="Ouverture moyenne des yeux (EAR) selon le niveau de somnolence"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/signs_by_class_EAR_mean.png" width="800" alt="Ouverture moyenne des yeux (EAR) selon le niveau de somnolence"></p>
 
 <details>
 <summary><b>Détails : validation et visualisations</b></summary>
@@ -66,8 +66,8 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 
 <sub>Le regroupement par vidéo ne garantit pas à lui seul une séparation par sujet.</sub>
 
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="760" alt="États de fermeture des yeux identifiés par HMM"></p>
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="400" alt="Projection LDA"> <img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="350" alt="Matrice de confusion"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="800" alt="États de fermeture des yeux identifiés par HMM"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="436" alt="Projection LDA"> <img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="360" alt="Matrice de confusion"></p>
 
 </details>
 
@@ -79,7 +79,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 > **Solution** · Simulation de 5 types de bruit (secteur, dérive de ligne de base, EMG, artefacts d'électrode, bruit gaussien), puis autoencodeur convolutif 1D paramétrable (PyTorch) et recherche d'hyperparamètres.<br>
 > **État** · Grid search réalisé sur **270 configurations** (profondeur, activation, taille de batch, learning rate, epochs). J'ai depuis identifié un bug dans la génération des données bruitées : le signal d'origine y était ajouté deux fois, ce qui fausse l'amplitude en sortie. Le modèle n'a pas été réentraîné, je ne présente donc pas de score. Projet expérimental, non clinique.
 
-<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="750" alt="ECG de test, canaux 1 à 3 : signal propre de référence et sortie de l'autoencodeur, d'amplitude environ deux fois trop faible"></p>
+<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="800" alt="ECG de test, canaux 1 à 3 : signal propre de référence et sortie de l'autoencodeur, d'amplitude environ deux fois trop faible"></p>
 <p align="center"><sub>Canaux 1 à 3 sur 12 · <b>Signal 1</b> (bleu, pointillés) : ECG propre de référence · <b>Signal 2</b> (orange) : sortie de l'autoencodeur. La forme est conservée, mais l'amplitude est environ divisée par deux à cause du bug · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 canaux (PDF)</a></sub></p>
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Modèle](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
@@ -90,7 +90,7 @@ Ingénieur **Polytech Sorbonne** (mathématiques appliquées & informatique) ave
 > **Solution** · U-Net (Keras) entraîné sur les images complètes, comparé à un CNN sur des patchs 7×7 autour de chaque pixel et à une combinaison des deux ; early stopping et réduction du learning rate.<br>
 > **Résultats** · C'est le U-Net seul qui obtient le meilleur score mesuré : **balanced accuracy 0,80** et F1 0,70 sur 110 images de validation, contre 0,71 de balanced accuracy pour la combinaison U-Net + CNN par patchs. Sur le jeu de test, il délimite aussi des cratères qui se chevauchent.
 
-<p align="center"><img src="assets/mars_craters_unet.png" width="650" alt="Segmentation de cratères martiens par U-Net : image, masque de référence, prédiction et contours sur le jeu de test"></p>
+<p align="center"><img src="assets/mars_craters_unet.png" width="800" alt="Segmentation de cratères martiens par U-Net : image, masque de référence, prédiction et contours sur le jeu de test"></p>
 
 `TensorFlow/Keras` `U-Net` `CNN` · Projet de groupe · [Notebook](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part_2/Classification_Problem_2/Classification_PB_2.ipynb)
 

@@ -16,7 +16,7 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 > **Solution** · End-to-end pipeline: collection from 5 platforms → structured extraction with **Qwen3 14B** (Ollama), using versioned and evaluated prompts → Regex/NER/LLM normalisation → medallion architecture (ADLS Gen2, Databricks) → star schema → **Power BI**. A **FastAPI** service also analyses a single ad on demand with the same prompts.<br>
 > **Results** · **89.9%** macro-F1 on job category classification (39 test ads). Across 1,970 ads, Python is requested in **50%** of them, and only **7.3%** target junior profiles.
 
-<p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="850" alt="Power BI dashboard: overview of the Data & AI job market (in French)"></a></p>
+<p align="center"><a href="https://app.powerbi.com/view?r=eyJrIjoiYjdiNTQwNzQtNmM2Ny00Nzg0LWE0NmUtMjlkODkyZjVkZTFhIiwidCI6ImQyNDE1ZmFmLTk3NzMtNDJhNi1iNWJmLTczNzhkODM2MmEzYiJ9&pageName=99070c81b5b8ace035a5"><img src="assets/powerbi_vue_ensemble.png" width="800" alt="Power BI dashboard: overview of the Data & AI job market (in French)"></a></p>
 
 <details>
 <summary><b>Details: LLM evaluation and market findings</b></summary>
@@ -39,7 +39,7 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 | Senior / Mid-level / Internship & apprenticeship / Junior | 38.6% / 37.9% / 16.2% / 7.3% |
 
 <p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/docs/images/pipeline_illustration.png" width="800" alt="Pipeline architecture"></p>
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="400" alt="Prompt evaluation: job category"> <img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="400" alt="Prompt evaluation: seniority"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/job_results.png" width="398" alt="Prompt evaluation: job category"> <img src="https://raw.githubusercontent.com/sebastiannati/Job-Market-Intelligence/main/src/transformation/evaluation_llm/assets/seniortity_results.png" width="398" alt="Prompt evaluation: seniority"></p>
 
 </details>
 
@@ -52,7 +52,7 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 > **Solution** · Validation redone by video (`StratifiedGroupKFold`); ~7,000 raw values per instance replaced with tsfresh descriptors; eye-openness threshold replaced with a 10-state Gaussian HMM (selected using BIC), used to derive PERCLOS, blinks and closure durations; feature selection and a tuned Random Forest.<br>
 > **Results** · F1 of **0.556** (biased) versus **0.439 ± 0.036** (correct protocol): a lower but **reliable** score that reveals what the old protocol was hiding. Error analysis (confusion matrix, LDA) shows that the ceiling mostly comes from class overlap in the data, especially for the intermediate class.
 
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/signs_by_class_EAR_mean.png" width="650" alt="Mean eye openness (EAR) by drowsiness level"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/signs_by_class_EAR_mean.png" width="800" alt="Mean eye openness (EAR) by drowsiness level"></p>
 
 <details>
 <summary><b>Details: validation and visualisations</b></summary>
@@ -66,8 +66,8 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 
 <sub>Grouping by video does not by itself guarantee separation by subject.</sub>
 
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="760" alt="Eye closure states identified by the HMM"></p>
-<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="400" alt="LDA projection"> <img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="350" alt="Confusion matrix"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/hmm_states_kss8-9_F_rldd_12-10.png" width="800" alt="Eye closure states identified by the HMM"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/lda_projection.png" width="436" alt="LDA projection"> <img src="https://raw.githubusercontent.com/sebastiannati/Projet-Industriel-Capgemini/HEAD/graphics/confusion_matrix_normalized_best_model.png" width="360" alt="Confusion matrix"></p>
 
 </details>
 
@@ -79,7 +79,7 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 > **Solution** · Simulation of 5 noise types (power line, baseline wander, EMG, electrode artifacts, Gaussian noise), followed by a configurable 1D convolutional autoencoder (PyTorch) and hyperparameter search.<br>
 > **Status** · Grid search run over **270 configurations** (depth, activation, batch size, learning rate, epochs). I have since identified a bug in the noisy data generation: the original signal was added twice, which distorts the output amplitude. The model has not been retrained, so I do not report a score. Experimental project, not for clinical use.
 
-<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="750" alt="Test ECG, channels 1 to 3: clean reference signal and autoencoder output, with roughly half the expected amplitude"></p>
+<p align="center"><img src="assets/ecg_denoising_3_canaux.png" width="800" alt="Test ECG, channels 1 to 3: clean reference signal and autoencoder output, with roughly half the expected amplitude"></p>
 <p align="center"><sub>Channels 1 to 3 of 12 · <b>Signal 1</b> (blue, dashed): clean reference ECG · <b>Signal 2</b> (orange): autoencoder output. The shape is preserved, but the amplitude is roughly halved because of the bug · <a href="https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/results/100/clear_denoisy_test.pdf">12 channels (PDF)</a></sub></p>
 
 `PyTorch` `NumPy` `Conv1D` · [Code](https://github.com/sebastiannati/ECG_Denoising) · [Model](https://github.com/sebastiannati/ECG_Denoising/blob/HEAD/src/DAE.py)
@@ -90,7 +90,7 @@ Engineering graduate from **Polytech Sorbonne** (applied mathematics & computer 
 > **Solution** · U-Net (Keras) trained on full images, compared with a CNN on 7×7 patches around each pixel and with a combination of both; early stopping and learning rate reduction.<br>
 > **Results** · The U-Net alone achieved the best measured score: **0.80 balanced accuracy** and 0.70 F1 on 110 validation images, versus 0.71 balanced accuracy for the U-Net + patch CNN combination. On the test set, it also outlines overlapping craters.
 
-<p align="center"><img src="assets/mars_craters_unet.png" width="650" alt="Martian crater segmentation with U-Net: image, reference mask, prediction and contours on the test set"></p>
+<p align="center"><img src="assets/mars_craters_unet.png" width="800" alt="Martian crater segmentation with U-Net: image, reference mask, prediction and contours on the test set"></p>
 
 `TensorFlow/Keras` `U-Net` `CNN` · Group project · [Notebook](https://github.com/Seb65789/Lisboa-Machine-Learning-Project/blob/HEAD/Part_2/Classification_Problem_2/Classification_PB_2.ipynb)
 
